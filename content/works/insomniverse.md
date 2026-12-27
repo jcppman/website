@@ -55,16 +55,6 @@ I put the controls on top of the scene and adjusted it while it played: walking 
 
 *The tuning version, with the scene list and sliders*
 
-#### Cut to the song
-
-The song changed too. I shortened the dive in both the music and the picture. Just before the four-minute mark, the spore heads swell and burst on the drop.
-
-![Spore heads bursting into yellow mist over dark growth](../../src/assets/works/insomniverse/burst.jpg)
-
-*The burst*
-
-At the end you shrink to a fortieth of your size and enter a crack in the wall. Inside is the canyon where you started, so the walk can go on without a cut.
-
 #### An editor for the videos
 
 The film and the Reels needed their own camera, so I had an editor built for them. I choose a part of the song, place camera points on the waveform, and drag the picture to aim. The start and end snap to the beat.
