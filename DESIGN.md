@@ -181,7 +181,8 @@ All serif roles share weight 400, line-height 1.02 and letter-spacing -0.04em. T
 
 - **Shell:** a two-column grid (sidebar rail and content), maximum width 1560px, centred, padded by `inset`.
 - **Sidebar rail:** a fixed column of `clamp(200px, 18vw, 260px)`, separated from the content by `clamp(40px, 5vw, 88px)`. It is sticky and at least the viewport height, so the link groups sit at its foot. Below 760px of viewport height, or 740px of width, it stops being sticky.
-- **Homepage:** the lead photograph in a crop-mark frame, then Music and Photographs sections. Each section head pairs a headline with a ledger-label link on the same baseline. Releases and photographs sit in two-column grids.
+- **Homepage:** the lead photograph in a crop-mark frame, then Interactive, Music and Photographs sections. Each section head pairs a headline with a ledger-label link on the same baseline. Releases and photographs sit in two-column grids.
+- **Interactive:** each work shows a full-width 16:9 image, then its title beside the summary and links. A work's own page adds sections divided by Ledger Rules, with the section title on the left and the content on the right. The film section is full width.
 - **Music ledger:** each entry is a three-column grid: a year column (`clamp(72px, 8vw, 140px)`, sticky, shown only when the year changes), the cover, and the text. Entries are divided by Ledger Rules. On phone the entry stacks.
 - **Photography:** a page head with the count and year span, then groups separated by registration-mark dividers. A group of three or more that starts with a landscape photograph leads with it at full width; the rest is a two-column masonry with `album-gap`. Groups carry no visible titles.
 - **Breakpoint 740px:** below it, the rail stacks above the content, navigation becomes a wrapping row, the two link groups sit side by side, and every grid becomes one column. The scroll outline turns into the bottom-right picker on touch or narrow screens.
@@ -206,7 +207,7 @@ Every corner is square (`rounded.none`). Images run edge to edge in their column
 ### Navigation
 - **Sidebar navigation:** a vertical list of underlined peach links at body size. The current page is cream, weight 600, with no underline.
 - **Link groups:** at the foot of the rail, Software (GitHub, Audiorective) above Elsewhere (the other profiles). Each group has a ledger-label heading in Faded Tick and peach 17px links.
-- **Section links:** "All records" and "All photographs" as peach ledger labels.
+- **Section links:** "See all", "All records" and "All photographs" as peach ledger labels.
 
 ### Figures
 - **Captions:** peach, 18px, 0.7em below the image. The homepage lead joins its caption and label with " · ".

@@ -1,0 +1,33 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+
+interface Props {
+  work: CollectionEntry<'works'>;
+}
+const { id, data } = Astro.props.work;
+const page = '/portfolio/interactive/' + id + '/';
+---
+
+<article class="work">
+  <a class="framed cover-link" href={page} tabindex="-1" aria-hidden="true">
+    <Picture
+      src={data.img}
+      alt={data.alt}
+      formats={['avif', 'webp']}
+      fallbackFormat="webp"
+      widths={[640, 1120, 1920]}
+      sizes="(max-width: 740px) 92vw, (max-width: 1560px) 72vw, 1120px"
+    />
+  </a>
+  <div class="work-text">
+    <h3><a href={page}>{data.title}</a></h3>
+    <div>
+      <p>{data.summary}</p>
+      <p class="listen">
+        <a class="action" href={data.url}>Enter</a>
+        <a class="action" href={page + '#making-of'}>Making of</a>
+      </p>
+    </div>
+  </div>
+</article>

@@ -20,16 +20,17 @@ One person's work across three crafts, shown as the work itself. The catalog is 
 
 ## Operating Context
 
-- Three static pages: Home (`/`), Music (`/portfolio/music/`), and Photography (`/portfolio/photography/`).
-- The homepage shows a lead photograph, two featured releases, and two featured photographs, each section linking to its full page.
+- Static pages: Home (`/`), Interactive (`/portfolio/interactive/`, with one page per work), Music (`/portfolio/music/`), and Photography (`/portfolio/photography/`).
+- The homepage shows a lead photograph, one featured interactive work, two featured releases, and two featured photographs, each section linking to its full page.
 - The sidebar carries the name, the one-line introduction ("I build software, make records and take photographs."), page navigation, and outbound links: GitHub, Audiorective, Molten Steel Studios, Personal YouTube, Instagram, LinkedIn.
 - The photography gallery groups photographs by month and opens them in a viewer.
 - Music entries link out to Bandcamp and other listening services; the site does not host audio.
+- Interactive works run at their own addresses. Their pages here hold the introduction, film, making-of and credits.
 
 ## Capabilities and Constraints
 
 - Astro static site on Node 24 and pnpm 9, deployed on Netlify. Optional Google Analytics through a build-time tag ID.
-- Content lives in plain files edited by agent skills, not by an admin UI: releases in `content/music/*.md`, photograph descriptions in `content/photography/descriptions.json`, homepage captions in `content/photography/meta.json`, originals in `src/assets/`. Do not add a CMS or admin editor; keep content files easy for a skill to edit.
+- Content lives in plain files edited by agent skills, not by an admin UI: releases in `content/music/*.md`, interactive works in `content/works/*.md`, photograph descriptions in `content/photography/descriptions.json`, homepage captions in `content/photography/meta.json`, originals in `src/assets/`. Do not add a CMS or admin editor; keep content files easy for a skill to edit.
 - Photograph filenames (`YYYYMMDD-N.jpg`) determine ordering and month grouping. Astro generates responsive images from the originals at build time.
 - The full gallery has no visible captions. Homepage captions are optional and come from rules in `meta.json`.
 - `content/videography/` and `public/YUNJUIYU_Chriest.pdf` are leftovers. Future work does not plan a videography page or a resume link around them.

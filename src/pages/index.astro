@@ -3,8 +3,11 @@ import { getEntry } from 'astro:content';
 import { Picture } from 'astro:assets';
 import Site from '../layouts/Site.astro';
 import PhotoImage from '../components/PhotoImage.astro';
+import WorkCard from '../components/WorkCard.astro';
 import { featuredPhoto } from '../lib/photos';
 
+const work = await getEntry('works', 'insomniverse');
+if (!work) throw new Error('Unknown featured work');
 const lead = featuredPhoto('20240927-7');
 const selections = ['20240226-2', '20240217-3'].map(featuredPhoto);
 const releases = await Promise.all(
@@ -25,6 +28,13 @@ const releases = await Promise.all(
       {[lead.caption, lead.label].filter(Boolean).join(' · ')}
     </figcaption>
   </figure>
+  <section class="selection" aria-labelledby="home-interactive">
+    <div class="selection-head">
+      <h2 id="home-interactive">Interactive</h2>
+      <a class="more" href="/portfolio/interactive/">See all</a>
+    </div>
+    <WorkCard work={work} />
+  </section>
   <section class="selection" aria-labelledby="home-music">
     <div class="selection-head">
       <h2 id="home-music">Music</h2>

@@ -5,11 +5,13 @@ import '../styles/site.css';
 import { PUBLIC_GTAG_ID, NUXT_PUBLIC_GTAG_ID } from 'astro:env/server';
 
 interface Props {
-  page: 'Home' | 'Music' | 'Photography';
+  page: 'Home' | 'Interactive' | 'Music' | 'Photography';
+  title?: string;
+  description?: string;
 }
-const { page } = Astro.props;
 const pages = {
   Home: '/',
+  Interactive: '/portfolio/interactive/',
   Music: '/portfolio/music/',
   Photography: '/portfolio/photography/',
 };
@@ -26,6 +28,7 @@ const linkGroups = {
   },
 };
 const intro = 'I build software, make records and take photographs.';
+const { page, title = page, description = intro } = Astro.props;
 const analytics = PUBLIC_GTAG_ID || NUXT_PUBLIC_GTAG_ID;
 ---
 
@@ -35,10 +38,10 @@ const analytics = PUBLIC_GTAG_ID || NUXT_PUBLIC_GTAG_ID;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#211d23" />
-    <meta name="description" content={intro} />
+    <meta name="description" content={description} />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="canonical" href={new URL(pages[page], Astro.site)} />
-    <title>{page === 'Home' ? 'Chriest Yu' : page + ' · Chriest Yu'}</title>
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <title>{title === 'Home' ? 'Chriest Yu' : title + ' · Chriest Yu'}</title>
     {analytics && (
       <script
         is:inline

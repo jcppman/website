@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import Site from '../../../layouts/Site.astro';
+import WorkCard from '../../../components/WorkCard.astro';
+
+const works = (await getCollection('works')).sort(
+  (a, b) =>
+    parseInt(b.data.year) - parseInt(a.data.year) ||
+    a.data.title.localeCompare(b.data.title),
+);
+---
+
+<Site page="Interactive">
+  <header class="page-head">
+    <h2>Interactive</h2>
+  </header>
+  {works.map((work) => <WorkCard work={work} />)}
+</Site>
