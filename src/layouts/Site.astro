@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import '@fontsource/ibm-plex-sans/latin-400.css';
 import '@fontsource/ibm-plex-sans/latin-600.css';
 import '../styles/site.css';
@@ -9,9 +10,13 @@ interface Props {
   title?: string;
   description?: string;
 }
+const works = await getCollection('works');
 const pages = {
   Home: '/',
-  Interactive: '/portfolio/interactive/',
+  Interactive:
+    works.length === 1
+      ? `/portfolio/interactive/${works[0].id}/`
+      : '/portfolio/interactive/',
   Music: '/portfolio/music/',
   Photography: '/portfolio/photography/',
 };
