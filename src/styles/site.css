@@ -42,6 +42,7 @@ body {
 h1,
 h2,
 h3,
+h4,
 p,
 ul,
 ol,
@@ -50,7 +51,8 @@ figure {
 }
 h1,
 h2,
-h3 {
+h3,
+h4 {
   font-family: var(--serif);
   font-weight: 400;
   line-height: 1.02;
@@ -331,6 +333,108 @@ figcaption {
   color: var(--link);
 }
 
+.work + .work {
+  margin-top: clamp(80px, 10vw, 160px);
+}
+.work .cover-link img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.work-text,
+.work-section {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 16px clamp(24px, 3.4vw, 56px);
+}
+.work-text {
+  margin-top: 1.6em;
+}
+.work-text h3,
+.work-section > h3 {
+  font-size: clamp(36px, 3.8vw, 62px);
+}
+.work-text h3 a {
+  text-decoration: none;
+}
+.work-text .listen {
+  margin-top: 0.8em;
+}
+.work-intro {
+  margin-block: clamp(36px, 4vw, 60px) clamp(64px, 8vw, 120px);
+}
+.summary {
+  max-width: 24ch;
+  font-family: var(--serif);
+  font-size: clamp(30px, 3vw, 44px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.enter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 1.2em;
+  margin-top: 1.2em;
+}
+.enter a {
+  color: var(--link);
+  font-size: 24px;
+  font-weight: 600;
+}
+.enter span,
+.credits dt {
+  color: var(--tick);
+}
+.work-section {
+  padding-block: clamp(32px, 4vw, 64px);
+  border-top: 1px solid var(--rule);
+}
+.work-section.wide {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 32px;
+}
+.film {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: var(--raised);
+}
+.story h4 {
+  margin-bottom: 0.5em;
+  font-size: clamp(28px, 2.4vw, 36px);
+}
+.story * + h4 {
+  margin-top: 1.7em;
+}
+.story p + p {
+  margin-top: 0.8em;
+}
+.story p:has(img) {
+  display: grid;
+  gap: 16px;
+  margin-top: 1.4em;
+}
+.story p:has(img) + p {
+  margin-block: 0.6em 1.4em;
+  font-size: 18px;
+  color: var(--link);
+}
+.story em {
+  font-style: normal;
+}
+.credits {
+  display: grid;
+  gap: 1em;
+  margin: 0;
+}
+.credits dt {
+  font-size: 17px;
+}
+.credits dd {
+  margin: 0;
+}
+
 .page-head p {
   color: var(--link);
   font-variant-numeric: tabular-nums;
@@ -391,7 +495,9 @@ hr.crop-marks {
     flex-wrap: wrap;
   }
   .records,
-  .photos {
+  .photos,
+  .work-text,
+  .work-section {
     grid-template-columns: 1fr;
   }
   .entry {

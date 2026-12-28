@@ -1,0 +1,77 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Picture } from 'astro:assets';
+import Site from '../../../layouts/Site.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('works')).map((work) => ({
+    params: { id: work.id },
+    props: { work },
+  }));
+}
+const { work } = Astro.props;
+const { data } = work;
+const { Content } = await render(work);
+---
+
+<Site page="Interactive" title={data.title} description={data.summary}>
+  <header class="page-head">
+    <h2>{data.title}</h2>
+    <p>{data.year}</p>
+  </header>
+  <a class="framed settle" href={data.url} tabindex="-1" aria-hidden="true">
+    <Picture
+      src={data.img}
+      alt={data.alt}
+      formats={['avif', 'webp']}
+      fallbackFormat="webp"
+      widths={[640, 1120, 1920]}
+      sizes="(max-width: 740px) 92vw, (max-width: 1560px) 72vw, 1120px"
+      loading="eager"
+    />
+  </a>
+  <div class="work-intro">
+    <p class="summary">{data.summary}</p>
+    <p class="enter">
+      <a href={data.url}>Enter {data.title}</a>
+      <span>{data.note}</span>
+    </p>
+  </div>
+  {data.about && (
+    <section class="work-section" aria-labelledby="note">
+      <h3 id="note">Note</h3>
+      <div class="story">
+        {data.about.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </section>
+  )}
+  {data.youtube && (
+    <section class="work-section wide" aria-labelledby="film">
+      <h3 id="film">Film</h3>
+      <iframe
+        class="film"
+        src={'https://www.youtube-nocookie.com/embed/' + data.youtube}
+        title={data.title + ' film'}
+        loading="lazy"
+        allow="encrypted-media; picture-in-picture; fullscreen"
+      ></iframe>
+    </section>
+  )}
+  <section class="work-section" aria-labelledby="making-of">
+    <h3 id="making-of">Making of</h3>
+    <div class="story">
+      <Content />
+    </div>
+  </section>
+  <section class="work-section" aria-labelledby="credits">
+    <h3 id="credits">Credits</h3>
+    <dl class="credits">
+      {data.credits.map(({ role, name, url }) => (
+        <div>
+          <dt>{role}</dt>
+          <dd>{url ? <a href={url}>{name}</a> : name}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+</Site>

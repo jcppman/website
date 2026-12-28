@@ -16,4 +16,30 @@ const releases = defineCollection({
     }),
 });
 
-export const collections = { releases };
+const works = defineCollection({
+  loader: glob({ pattern: '*.md', base: './content/works' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      year: z.string(),
+      summary: z.string(),
+      url: z.url(),
+      note: z.string(),
+      about: z.array(z.string().trim().min(1)).min(1).optional(),
+      img: image(),
+      alt: z.string(),
+      youtube: z
+        .string()
+        .regex(/^[\w-]{11}$/, 'Use the 11-character video ID, not the URL')
+        .optional(),
+      credits: z.array(
+        z.object({
+          role: z.string(),
+          name: z.string(),
+          url: z.url().optional(),
+        }),
+      ),
+    }),
+});
+
+export const collections = { releases, works };
