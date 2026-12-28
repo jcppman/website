@@ -11,6 +11,8 @@ about:
     Insomniverse began as a track from those hours. This is the world around it.
 img: ../../src/assets/works/insomniverse/lead.jpg
 alt: A narrow canyon glowing yellow at its far end, with amber blisters, red spore heads and steam rising from a crack in the floor
+cardImg: ../../src/assets/works/insomniverse/card.jpg
+cardAlt: Bright yellow caustic sky above a field of pale stalks and dark spore heads, titled {INSOMNIVERSE}.loop()
 credits:
   - { role: Music, name: Chriest Yu }
   - { role: Visuals, name: 'Directed by Chriest Yu, coded with Claude, Codex and Gemini' }

@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import '@fontsource/ibm-plex-sans/latin-400.css';
 import '@fontsource/ibm-plex-sans/latin-600.css';
 import '../styles/site.css';
@@ -9,9 +10,13 @@ interface Props {
   title?: string;
   description?: string;
 }
+const works = await getCollection('works');
 const pages = {
   Home: '/',
-  Interactive: '/portfolio/interactive/',
+  Interactive:
+    works.length === 1
+      ? `/portfolio/interactive/${works[0].id}/`
+      : '/portfolio/interactive/',
   Music: '/portfolio/music/',
   Photography: '/portfolio/photography/',
 };
@@ -29,6 +34,9 @@ const linkGroups = {
 };
 const intro = 'I build software, make records and take photographs.';
 const { page, title = page, description = intro } = Astro.props;
+const currentPath = Astro.url.pathname.endsWith('/')
+  ? Astro.url.pathname
+  : Astro.url.pathname + '/';
 const analytics = PUBLIC_GTAG_ID || NUXT_PUBLIC_GTAG_ID;
 ---
 
@@ -73,7 +81,7 @@ const analytics = PUBLIC_GTAG_ID || NUXT_PUBLIC_GTAG_ID;
         <p>{intro}</p>
         <nav aria-label="Site">
           {Object.entries(pages).map(([name, href]) => (
-            <a href={href} aria-current={page === name ? 'page' : undefined}>
+            <a href={href} aria-current={currentPath === href ? 'page' : undefined}>
               {name}
             </a>
           ))}

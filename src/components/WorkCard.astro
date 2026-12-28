@@ -7,13 +7,17 @@ interface Props {
 }
 const { id, data } = Astro.props.work;
 const page = '/portfolio/interactive/' + id + '/';
+const media =
+  data.cardImg && data.cardAlt
+    ? { src: data.cardImg, alt: data.cardAlt }
+    : { src: data.img, alt: data.alt };
 ---
 
 <article class="work">
   <a class="framed cover-link" href={page} tabindex="-1" aria-hidden="true">
     <Picture
-      src={data.img}
-      alt={data.alt}
+      src={media.src}
+      alt={media.alt}
       formats={['avif', 'webp']}
       fallbackFormat="webp"
       widths={[640, 1120, 1920]}
@@ -25,8 +29,7 @@ const page = '/portfolio/interactive/' + id + '/';
     <div>
       <p>{data.summary}</p>
       <p class="listen">
-        <a class="action" href={data.url}>Enter</a>
-        <a class="action" href={page + '#making-of'}>Making of</a>
+        <a class="action" href={page}>View</a>
       </p>
     </div>
   </div>

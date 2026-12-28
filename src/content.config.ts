@@ -28,6 +28,8 @@ const works = defineCollection({
       about: z.array(z.string().trim().min(1)).min(1).optional(),
       img: image(),
       alt: z.string(),
+      cardImg: image().optional(),
+      cardAlt: z.string().trim().min(1).optional(),
       youtube: z
         .string()
         .regex(/^[\w-]{11}$/, 'Use the 11-character video ID, not the URL')
@@ -39,6 +41,22 @@ const works = defineCollection({
           url: z.url().optional(),
         }),
       ),
+    })
+    .superRefine((work, ctx) => {
+      if (work.cardImg && !work.cardAlt) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'Provide cardAlt when cardImg is set',
+          path: ['cardAlt'],
+        });
+      }
+      if (!work.cardImg && work.cardAlt) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'Remove cardAlt when cardImg is not set',
+          path: ['cardImg'],
+        });
+      }
     }),
 });
 
