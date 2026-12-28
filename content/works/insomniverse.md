@@ -19,13 +19,15 @@ credits:
 
 #### From music to code
 
-The music came first. After finishing the track, I wanted a visual piece to go with it and tried several rounds of AI video generation. Nothing held together—every take drifted away from what I was hearing, and I couldn't refine a detail without discarding the whole result. I set it aside.
+The track sat finished in my work folder for more than a year. It felt incomplete without a visual companion, so I tried a few generative video tools at the time—none of them landed. I didn't have the patience or the mood to wrestle with video prompts and complex pipelines, so I left it there.
 
-A year later, AI coding agents had become capable enough to try a different route: instead of generating fixed clips, build the world in code. Working in code meant I could keep layering ideas and reshape any part of the piece directly against the music.
+Recently, inspired by people coding their videos directly, I started a new attempt. Compared to generative video, working in code felt like total freedom. Language models are remarkably capable at coding now, and coding is my second nature: I know how to build what I have in mind, and when I don't, learning and working through ideas with AI is far easier when the conversation is about code and software. Making it a web app became the obvious choice—an interactive experience I hadn't originally planned, yet one that makes complete sense now.
 
-#### Three early mazes
+#### First attempt
 
-It started as three interactive mazes built in Three.js where you choose which way to turn as the track plays. The yellow one felt the most unsettling, so I followed that direction. All three earlier studies still run on their own.
+I started by feeding the song to Astra 6.3 without giving it any context. Its description of the overall mood and each section matched the images in my head startlingly closely. SUPER SCARY
+
+From there we began crafting demos. The initial idea was something like the old Windows 3D Maze screensaver: interactive proofs of concept in Three.js where you choose which way to turn as the track plays. They were great fun from a retro-game angle, and the three early studies still run on their own—but to recreate the sense of oppression, mystery, and disturbing I wanted, the space needed something more authentic.
 
 [![Pale stalks with dark heads under a low yellow ceiling](../../src/assets/works/insomniverse/sporarium.jpg)](https://insomniverse.chriest.me/sporarium)
 
@@ -39,9 +41,16 @@ It started as three interactive mazes built in Three.js where you choose which w
 
 *[Enter Anastomosis](https://insomniverse.chriest.me/anastomosis)*
 
-#### Dropping 3D models for one shader
+#### Concept art and one shader
 
-The next versions stayed in Three.js, piling on more and more separate meshes, until the seams started fighting the mood. I scrapped the 3D models and rebuilt the piece as a single shader. One mathematical surface defines the whole space, so walls, strands, and blisters grow out of the same material instead of sitting beside each other.
+To move past separate 3D meshes, I split the exploration along two tracks. On one hand, I shifted toward a single-shader approach, collecting surface textures and lighting references on Shadertoy that matched the feeling I was after. On the other, I worked with Gemini on concept paintings to hold the visual inspiration and scale.
+
+![A painterly yellow canyon of towering dark-headed stalks with a lone hooded figure holding a light below](../../src/assets/works/insomniverse/concept-1.jpg)
+![A sheer tangled ochre cliff rising into mist above a lone hooded figure at the water's edge](../../src/assets/works/insomniverse/concept-2.jpg)
+
+*Concept paintings created with Gemini as visual references*
+
+Merging those two threads produced the first shader demo. Instead of placing separate 3D models beside each other, one mathematical surface defines the whole space, so walls, strands, and blisters grow out of the same material.
 
 Working this way feels unexpectedly philosophical. It echoes the Sāṃkhya view of the world, where everything that appears—from physical form to mental and spiritual events—unfolds out of a single underlying nature, Prakṛti. Here, one continuous equation gives rise to every wall, strand, blister, and shift in atmosphere.
 
@@ -52,7 +61,7 @@ Working this way feels unexpectedly philosophical. It echoes the Sāṃkhya view
 
 #### Tuning it live
 
-Because the world is drawn in real time, refining it felt closer to writing automation in a mix than rendering video. I placed a panel of sliders directly over the scene—speed, field of view, fog, particles, density. Just like riding faders against a DAW timeline, values move automatically with the track, and I can grab any slider by hand to override it until the atmosphere sits right.
+The best part of this code-based approach is total freedom. Whenever I needed to shape a detail, agents could build ad-hoc controls right over the live scene so I could tweak every parameter—camera angle, fog, perspective, zoom, particles, density—and see the result immediately. Refining it felt like writing automation in a mix: values ride along with the timeline automatically, and I can grab any slider by hand to override it until the atmosphere sits right.
 
 ![The canyon with a panel of sliders over it](../../src/assets/works/insomniverse/tuning-panel.jpg)
 
@@ -60,12 +69,14 @@ Because the world is drawn in real time, refining it felt closer to writing auto
 
 #### Directing the film from the same world
 
-The website lets you look around freely, while the film and short vertical clips needed deliberate framing. I built a small browser editor for them: pick a span on the waveform, place camera points snapped to the beat, drag the frame to aim, and render it out frame by frame. Every video is the exact same world, seen through a directed camera.
+The website lets you look around freely, while the film and short vertical clips needed deliberate framing. I had a small browser editor built for them: pick a span on the waveform, place camera points snapped to the beat, drag the frame to aim, and render it out frame by frame. Every video is the exact same world, seen through a directed camera.
 
 ![An editor with a vertical video preview, camera sliders and a waveform timeline](../../src/assets/works/insomniverse/reel-editor.jpg)
 
 *The camera editor, plotting a vertical cut against the waveform*
 
-#### What made this possible
+#### On making it this way
 
-Scrapping a 3D engine mid-way, wiring a live-automation panel, and building a dedicated camera editor—all for a single five-minute piece—would not have been practical on my own a year earlier. This whole process, including building custom tools just to tweak the feel of a scene, is only feasible because of how good language models have become at writing code.
+Building all of this alone without agents would have taken forever—scrapping an engine mid-way, wiring ad-hoc tuning panels, and building a dedicated camera editor all for a single five-minute piece. Yet it feels far less like a shortcut than generating everything out of a video model. Every artistic decision, reference, and direction explored along the way was authored by me.
+
+Are AIs taking creative jobs? Maybe—mostly the parts that matter less creatively yet occupy the majority of the effort. It is the best and worst era for technologists, artists, and everyone else.
