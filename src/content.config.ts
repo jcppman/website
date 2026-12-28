@@ -42,9 +42,21 @@ const works = defineCollection({
         }),
       ),
     })
-    .refine((work) => !work.cardImg || Boolean(work.cardAlt), {
-      message: 'Provide cardAlt when cardImg is set',
-      path: ['cardAlt'],
+    .superRefine((work, ctx) => {
+      if (work.cardImg && !work.cardAlt) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'Provide cardAlt when cardImg is set',
+          path: ['cardAlt'],
+        });
+      }
+      if (!work.cardImg && work.cardAlt) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'Remove cardAlt when cardImg is not set',
+          path: ['cardImg'],
+        });
+      }
     }),
 });
 
