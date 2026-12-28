@@ -34,6 +34,9 @@ const linkGroups = {
 };
 const intro = 'I build software, make records and take photographs.';
 const { page, title = page, description = intro } = Astro.props;
+const currentPath = Astro.url.pathname.endsWith('/')
+  ? Astro.url.pathname
+  : Astro.url.pathname + '/';
 const analytics = PUBLIC_GTAG_ID || NUXT_PUBLIC_GTAG_ID;
 ---
 
@@ -78,7 +81,7 @@ const analytics = PUBLIC_GTAG_ID || NUXT_PUBLIC_GTAG_ID;
         <p>{intro}</p>
         <nav aria-label="Site">
           {Object.entries(pages).map(([name, href]) => (
-            <a href={href} aria-current={page === name ? 'page' : undefined}>
+            <a href={href} aria-current={currentPath === href ? 'page' : undefined}>
               {name}
             </a>
           ))}
