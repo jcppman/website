@@ -1,9 +1,14 @@
 ---
 title: Insomniverse
 year: '2026'
-summary: A five-minute walk through insomniverse, drawn live in your browser.
+summary: Walk through Insomniverse in your browser.
 url: https://insomniverse.chriest.me
-note: Five minutes, with sound
+note: At your own risk
+about:
+  - >-
+    Sleepless nights feel sealed off from daytime—a place that keeps stretching outward with no clear edge. Thoughts turn sharp, tangled, and hypersensitive, carrying a quiet toxicity. Underneath is a slower trance: floating and sinking at once.
+  - >-
+    Insomniverse began as a track from those hours. This is the world around it.
 img: ../../src/assets/works/insomniverse/lead.jpg
 alt: A narrow canyon glowing yellow at its far end, with amber blisters, red spore heads and steam rising from a crack in the floor
 credits:
@@ -12,17 +17,15 @@ credits:
   - { role: Audio playback, name: Audiorective, url: https://github.com/rytho-ai/audiorective }
 ---
 
-#### The music came first
+#### From music to code
 
-I finished the track late at night, and the images in it come from those hours. I always wanted to make a music video for it. I tried several versions with video generation, but none of them were good, so I gave up.
+The music came first. After finishing the track, I wanted a visual piece to go with it and tried several rounds of AI video generation. Nothing held together—every take drifted away from what I was hearing, and I couldn't refine a detail without discarding the whole result. I set it aside.
 
-#### A year later
+A year later, AI coding agents had become capable enough to try a different route: instead of generating fixed clips, build the world in code. Working in code meant I could keep layering ideas and reshape any part of the piece directly against the music.
 
-By then, language models could write code well enough to try again. Working in code, I could keep layering ideas and change any of them later. The piece became an experiment in making an artwork this way from end to end.
+#### Three early mazes
 
-#### Three mazes
-
-It began as three fungal mazes built with Three.js: one yellow, one blue and one red. The walls, stalks and spore heads were separate 3D models. The yellow maze was the uncomfortable one, so I kept going with it. You can still walk through all three.
+It started as three interactive mazes built in Three.js where you choose which way to turn as the track plays. The yellow one felt the most unsettling, so I followed that direction. All three earlier studies still run on their own.
 
 [![Pale stalks with dark heads under a low yellow ceiling](../../src/assets/works/insomniverse/sporarium.jpg)](https://insomniverse.chriest.me/sporarium)
 
@@ -36,31 +39,33 @@ It began as three fungal mazes built with Three.js: one yellow, one blue and one
 
 *[Enter Anastomosis](https://insomniverse.chriest.me/anastomosis)*
 
-#### From Three.js to one shader
+#### Dropping 3D models for one shader
 
-The next canyons were still made in Three.js, from more and more models. Then I dropped it and started again with a single shader. It describes the whole world as one mathematical shape, so walls, strands and blisters can grow into each other.
+The next versions stayed in Three.js, piling on more and more separate meshes, until the seams started fighting the mood. I scrapped the 3D models and rebuilt the piece as a single shader. One mathematical surface defines the whole space, so walls, strands, and blisters grow out of the same material instead of sitting beside each other.
 
-There are no 3D models left. The shader works out every pixel of every frame, which is much heavier to draw, so the page measures your device and adjusts the resolution to keep moving.
+Working this way feels unexpectedly philosophical. It echoes the Sāṃkhya view of the world, where everything that appears—from physical form to mental and spiritual events—unfolds out of a single underlying nature, Prakṛti. Here, one continuous equation gives rise to every wall, strand, blister, and shift in atmosphere.
 
 ![An amber canyon of thin strands and dark spores](../../src/assets/works/insomniverse/threejs-canyon.jpg)
 ![The final canyon, with dense pale growth on both walls](../../src/assets/works/insomniverse/canyon.jpg)
 
-*The canyon in Three.js, and in the final shader*
+*An early Three.js study, and the same world rebuilt as one shader*
 
-#### Tuning on screen
+#### Tuning it live
 
-I put the controls on top of the scene and adjusted it while it played: walking speed, viewing angle, fog, floating particles, how tangled the strands are. The song sets some of these as it plays, until I move the slider and take over.
+Because the world is drawn in real time, refining it felt closer to writing automation in a mix than rendering video. I placed a panel of sliders directly over the scene—speed, field of view, fog, particles, density. Just like riding faders against a DAW timeline, values move automatically with the track, and I can grab any slider by hand to override it until the atmosphere sits right.
 
 ![The canyon with a panel of sliders over it](../../src/assets/works/insomniverse/tuning-panel.jpg)
 
-*The tuning version, with the scene list and sliders*
+*The tuning build, with live parameter sliders over the scene*
 
-#### An editor for the videos
+#### Directing the film from the same world
 
-The film and the Reels needed their own camera, so I had an editor built for them. I choose a part of the song, place camera points on the waveform, and drag the picture to aim. The start and end snap to the beat.
-
-Every video is the same world seen through a different camera. When a camera move is ready, a script renders it frame by frame.
+The website lets you look around freely, while the film and short vertical clips needed deliberate framing. I built a small browser editor for them: pick a span on the waveform, place camera points snapped to the beat, drag the frame to aim, and render it out frame by frame. Every video is the exact same world, seen through a directed camera.
 
 ![An editor with a vertical video preview, camera sliders and a waveform timeline](../../src/assets/works/insomniverse/reel-editor.jpg)
 
-*The editor, with one of the Reels open*
+*The camera editor, plotting a vertical cut against the waveform*
+
+#### What made this possible
+
+Scrapping a 3D engine mid-way, wiring a live-automation panel, and building a dedicated camera editor—all for a single five-minute piece—would not have been practical on my own a year earlier. This whole process, including building custom tools just to tweak the feel of a scene, is only feasible because of how good language models have become at writing code.

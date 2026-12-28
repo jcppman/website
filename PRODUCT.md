@@ -25,7 +25,7 @@ One person's work across three crafts, shown as the work itself. The catalog is 
 - The sidebar carries the name, the one-line introduction ("I build software, make records and take photographs."), page navigation, and outbound links: GitHub, Audiorective, Molten Steel Studios, Personal YouTube, Instagram, LinkedIn.
 - The photography gallery groups photographs by month and opens them in a viewer.
 - Music entries link out to Bandcamp and other listening services; the site does not host audio.
-- Interactive works run at their own addresses. Their pages here hold the introduction, film, making-of and credits.
+- Interactive works run at their own addresses. Their pages here hold the introduction, optional artist note, film, making-of and credits.
 
 ## Capabilities and Constraints
 

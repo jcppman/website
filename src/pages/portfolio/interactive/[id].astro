@@ -37,6 +37,14 @@ const { Content } = await render(work);
       <span>{data.note}</span>
     </p>
   </div>
+  {data.about && (
+    <section class="work-section" aria-labelledby="note">
+      <h3 id="note">Note</h3>
+      <div class="story">
+        {data.about.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </section>
+  )}
   {data.youtube && (
     <section class="work-section wide" aria-labelledby="film">
       <h3 id="film">Film</h3>

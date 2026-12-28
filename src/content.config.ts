@@ -25,6 +25,7 @@ const works = defineCollection({
       summary: z.string(),
       url: z.url(),
       note: z.string(),
+      about: z.array(z.string().trim().min(1)).min(1).optional(),
       img: image(),
       alt: z.string(),
       youtube: z
