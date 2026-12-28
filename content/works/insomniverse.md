@@ -6,7 +6,7 @@ url: https://insomniverse.chriest.me
 note: At your own risk
 about:
   - >-
-    Sleepless nights feel sealed off from daytime—a place that keeps stretching outward with no clear edge. Thoughts turn sharp, tangled, and hypersensitive, carrying a quiet toxicity. Underneath is a slower trance: floating and sinking at once.
+    Deep nights feel sealed off from daytime—a place that keeps stretching outward with no clear edge. Thoughts turn sharp, tangled, and hypersensitive, carrying a quiet toxicity. Underneath is a slower trance: floating and sinking at once.
   - >-
     Insomniverse began as a track from those hours. This is the world around it.
 img: ../../src/assets/works/insomniverse/lead.jpg
