@@ -525,6 +525,9 @@ hr.crop-marks {
 }
 
 @media (min-width: 741px) {
+  .story p:has(img:nth-of-type(2)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .photos.masonry {
     display: block;
     position: relative;
